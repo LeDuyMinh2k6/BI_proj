@@ -41,6 +41,7 @@ ref table F_BilateralTradeFlow
 ref table D_Severity
 ref table D_Region
 ref table F_DisruptionEvent
+ref table F_Pearson
 
 ref cultureInfo en-US
 

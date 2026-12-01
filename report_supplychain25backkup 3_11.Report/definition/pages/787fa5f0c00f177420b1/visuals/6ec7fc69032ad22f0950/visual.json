@@ -94,21 +94,21 @@
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'#48F8BD'"
+                                "Value": "'#1D5B70'"
                               }
                             }
                           },
                           "mid": {
                             "color": {
                               "Literal": {
-                                "Value": "'#FBB746'"
+                                "Value": "'#E2B366'"
                               }
                             }
                           },
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#EF4444'"
+                                "Value": "'#B83B3B'"
                               }
                             }
                           },

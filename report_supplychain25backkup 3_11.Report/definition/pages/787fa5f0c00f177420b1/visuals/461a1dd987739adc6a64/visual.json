@@ -83,32 +83,25 @@
                         "Measure": {
                           "Expression": {
                             "SourceRef": {
-                              "Entity": "F_TradeFlows"
+                              "Entity": "F_BilateralTradeFlow"
                             }
                           },
-                          "Property": "weighted_tariff_rate_pct"
+                          "Property": "period_trade_growth_pct"
                         }
                       },
                       "FillRule": {
-                        "linearGradient3": {
+                        "linearGradient2": {
                           "min": {
                             "color": {
                               "Literal": {
-                                "Value": "'#48F8BD'"
-                              }
-                            }
-                          },
-                          "mid": {
-                            "color": {
-                              "Literal": {
-                                "Value": "'#FBB746'"
+                                "Value": "'#9BB4C0'"
                               }
                             }
                           },
                           "max": {
                             "color": {
                               "Literal": {
-                                "Value": "'#EF4444'"
+                                "Value": "'#0F3545'"
                               }
                             }
                           },

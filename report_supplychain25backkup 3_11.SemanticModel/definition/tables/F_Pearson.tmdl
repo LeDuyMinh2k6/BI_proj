@@ -1,0 +1,79 @@
+table F_Pearson
+	lineageTag: f8e28ee3-ea98-4a36-9faf-765a05a27e2f
+
+	column index
+		formatString: 0
+		lineageTag: 6bc70fcd-d461-4eaf-94f6-40d4f837300a
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [index]
+
+		annotation SummarizationSetBy = Automatic
+
+	column pair
+		lineageTag: 294a5bb4-e925-419c-82cd-8f4d68cae318
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [pair]
+
+		annotation SummarizationSetBy = Automatic
+
+	column result
+		lineageTag: daf016d2-d8a1-496e-9c17-19323fa85afc
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [result]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition F_Pearson = calculated
+		mode: import
+		source = ```
+				
+				VAR Mean_Vuln = AVERAGE('F_IndustryExposure'[overall_vulnerability])
+				VAR Mean_Inv  = AVERAGE('F_IndustryExposure'[inventory_days])
+				VAR Mean_HHI  = AVERAGE('F_IndustryExposure'[supplier_concentration_hhi])
+				VAR Mean_JIT  = AVERAGE('F_IndustryExposure'[just_in_time_dependency])
+				VAR Mean_Near = AVERAGE('F_IndustryExposure'[nearshoring_score_2024])
+				
+				VAR SS_Vuln = SUMX('F_IndustryExposure', POWER('F_IndustryExposure'[overall_vulnerability] - Mean_Vuln, 2))
+				VAR SS_Inv  = SUMX('F_IndustryExposure', POWER('F_IndustryExposure'[inventory_days] - Mean_Inv, 2))
+				VAR SS_HHI  = SUMX('F_IndustryExposure', POWER('F_IndustryExposure'[supplier_concentration_hhi] - Mean_HHI, 2))
+				VAR SS_JIT  = SUMX('F_IndustryExposure', POWER('F_IndustryExposure'[just_in_time_dependency] - Mean_JIT, 2))
+				VAR SS_Near = SUMX('F_IndustryExposure', POWER('F_IndustryExposure'[nearshoring_score_2024] - Mean_Near, 2))
+				
+				VAR BaseTable = 
+				    DATATABLE(
+				        "index", INTEGER,
+				        "pair", STRING,
+				        {
+				            {1, "inventory_days - overall_vulnerability"},
+				            {2, "supplier_concentration_hhi - overall_vulnerability"},
+				            {3, "just_in_time_dependency - overall_vulnerability"},
+				            {4, "just_in_time_dependency - inventory_days"},
+				            {5, "nearshoring_score_2024 - overall_vulnerability"}
+				        }
+				    )
+				
+				RETURN
+				ADDCOLUMNS(
+				    BaseTable,
+				    "result",
+				    ROUND(
+				        SWITCH(
+				            [index],
+				            1, DIVIDE(SUMX('F_IndustryExposure', ('F_IndustryExposure'[inventory_days] - Mean_Inv) * ('F_IndustryExposure'[overall_vulnerability] - Mean_Vuln)), SQRT(SS_Inv * SS_Vuln)),
+				            2, DIVIDE(SUMX('F_IndustryExposure', ('F_IndustryExposure'[supplier_concentration_hhi] - Mean_HHI) * ('F_IndustryExposure'[overall_vulnerability] - Mean_Vuln)), SQRT(SS_HHI * SS_Vuln)),
+				            3, DIVIDE(SUMX('F_IndustryExposure', ('F_IndustryExposure'[just_in_time_dependency] - Mean_JIT) * ('F_IndustryExposure'[overall_vulnerability] - Mean_Vuln)), SQRT(SS_JIT * SS_Vuln)),
+				            4, DIVIDE(SUMX('F_IndustryExposure', ('F_IndustryExposure'[just_in_time_dependency] - Mean_JIT) * ('F_IndustryExposure'[inventory_days] - Mean_Inv)), SQRT(SS_JIT * SS_Inv)),
+				            5, DIVIDE(SUMX('F_IndustryExposure', ('F_IndustryExposure'[nearshoring_score_2024] - Mean_Near) * ('F_IndustryExposure'[overall_vulnerability] - Mean_Vuln)), SQRT(SS_Near * SS_Vuln))
+				        ),
+				        4
+				    )
+				)
+				```
+
+	annotation PBI_Id = 8f51b73b86754eb38770a1b35b1b1a4f
+
