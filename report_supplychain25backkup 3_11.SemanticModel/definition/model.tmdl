@@ -1,7 +1,7 @@
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
-	sourceQueryCulture: vi-VN
+	sourceQueryCulture: en-US
 	valueFilterBehavior: independent
 	dataAccessOptions
 		legacyRedirects
@@ -25,7 +25,7 @@ queryGroup Dimensions
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["shipping_rates","trade_flows","tariff_timeline","port_congestion","industry_exposure","disruption_events","commodity_prices_supply_chain","F_IndustryExposure","F_MonthlySupplyChainCondition","F_BilateralTradeFlow","F_DisruptionEvent_temp","trade_flows (2)","D_Severity","D_DisruptionType","D_Date","D_Industry","D_TradingEntity","D_Region","F_DisruptionEvent"]
+annotation PBI_QueryOrder = ["shipping_rates","trade_flows","tariff_timeline","port_congestion","industry_exposure","disruption_events","commodity_prices_supply_chain","F_IndustryExposure","F_MonthlySupplyChainCondition","F_BilateralTradeFlow","F_DisruptionEvent_temp","trade_flows (2)","D_Severity","D_DisruptionType","D_Date","D_Industry","D_TradingEntity","D_Region","F_DisruptionEvent","DataFolder"]
 
 annotation PBI_ProTooling = ["DevMode"]
 

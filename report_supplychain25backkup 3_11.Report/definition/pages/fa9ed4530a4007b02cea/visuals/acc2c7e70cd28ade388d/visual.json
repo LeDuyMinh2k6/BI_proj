@@ -4,10 +4,10 @@
   "position": {
     "x": 0,
     "y": 0,
-    "z": 1,
+    "z": 0,
     "height": 514.58148377694772,
     "width": 506.34818003651651,
-    "tabOrder": 1
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "cardVisual",
@@ -406,7 +406,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "a36b6b83e094e140bfb3",
+        "name": "b6faa4d3c744e9b7fa34",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -425,7 +425,7 @@
         "type": "Advanced"
       },
       {
-        "name": "cc6daffa2db3a03003d9",
+        "name": "ab2b1c5a3026f00ae865",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -444,7 +444,7 @@
         "type": "Advanced"
       },
       {
-        "name": "5622293ea46751291629",
+        "name": "30bb463503017bc9e41c",
         "field": {
           "Aggregation": {
             "Expression": {
@@ -463,7 +463,7 @@
         "type": "Advanced"
       },
       {
-        "name": "89d9965328caee16d934",
+        "name": "7c9b8776e674377531ff",
         "field": {
           "Aggregation": {
             "Expression": {

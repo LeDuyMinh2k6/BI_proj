@@ -5,8 +5,8 @@
     "x": 0,
     "y": 0,
     "z": 0,
-    "height": 539.81762917933133,
-    "width": 614.224924012158,
+    "height": 396.4390243902439,
+    "width": 479.41463414634143,
     "tabOrder": 0
   },
   "visual": {
@@ -314,7 +314,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "1a335eb1c30913090b9d",
+        "name": "a13e19a52a9f92455916",
         "field": {
           "Measure": {
             "Expression": {
@@ -328,7 +328,7 @@
         "type": "Advanced"
       },
       {
-        "name": "68fac42990fe85b0b516",
+        "name": "7af24960a86b0f276423",
         "field": {
           "Measure": {
             "Expression": {
@@ -342,7 +342,7 @@
         "type": "Advanced"
       },
       {
-        "name": "8837f3141c00191d713c",
+        "name": "a3d17b611702f7a5a865",
         "field": {
           "Measure": {
             "Expression": {
@@ -356,7 +356,7 @@
         "type": "Advanced"
       },
       {
-        "name": "2661339bd8771c64184f",
+        "name": "57b6439837e9f77d4cb0",
         "field": {
           "Measure": {
             "Expression": {
